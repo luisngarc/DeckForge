@@ -1,86 +1,56 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark.jpg">
+  <img src="docs/assets/cover-light.jpg" alt="DeckForge study desk showing a daily review and deck library" width="100%">
+</picture>
+
 # DeckForge
 
-Bring an Anki deck or write a card in Markdown. DeckForge turns it into a daily study stack with FSRS-5 spaced repetition. Your cards, media and review history stay in a local SQLite database.
+Anki on one side, a folder of Markdown on the other. DeckForge brings them to the same study desk. Import a deck, turn over a card and let FSRS schedule its next review. Cards, media and review history live in your browser.
 
-[Watch the walkthrough](https://github.com/luisngarc/DeckForge/raw/refs/heads/main/docs/assets/deckforge-demo.webm) · [Run the studio](#run-locally) · [Import an Anki deck](#bring-your-collection)
+**[Watch the walkthrough](https://github.com/luisngarc/DeckForge/raw/refs/heads/main/docs/assets/deckforge-demo.webm) · [Run with Docker](#run-with-docker) · [Read the guide](docs/GUIDE.md) · [Español](README.es.md)**
 
-![DeckForge study desk in the default dark theme](docs/assets/study-desk-dark.jpg)
+[![Build and tests](https://github.com/luisngarc/DeckForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luisngarc/DeckForge/actions/workflows/ci.yml) [![License: AGPL v3 or later](https://img.shields.io/badge/license-AGPL%20v3%2B-714639)](LICENSE)
 
-**Try one card.** Open the built-in System Design deck, press **Space** to reveal the answer, then choose **1–4** to schedule its next review. [View the light theme](docs/assets/study-desk.jpg)
+## A first review
 
-## Run locally
+1. Open the **System Design** sample deck and select **Study deck**.
+2. Press **Space** to turn the card. Choose **1–4** to rate your recall and see the next interval. Press **Z** to undo.
+3. Open **Markdown vault** to export the deck. You can read and edit the notes in a text editor.
 
-Use Node 22.23.2 or a compatible later Node 22 release.
+## What you can bring to the desk
+
+| Start with | What you can do |
+| --- | --- |
+| An Anki collection | Preview a local `.apkg` and choose whether to carry over its scheduling history. |
+| Markdown notes | Write code blocks, equations and cloze deletions. Export one readable file per deck. |
+| A PDF | Select a passage and make a card. Reopen the highlighted passage on its original page during review. |
+| An exam date | Choose your decks and daily time budget. See the days when the scheduled work exceeds it. |
+
+**Offline study.** After the first online installation, you can review cards on the same device without a connection. DeckForge keeps the study database on the current browser origin. Export a backup before clearing site data.
+
+**Optional AI.** You choose the text and provider. PDF extraction runs on the device. Submitted passages go directly to the chosen endpoint. Ollama can run locally, and cloud-provider keys stay in the tab session.
+
+## Run with Docker
 
 ```sh
 git clone https://github.com/luisngarc/DeckForge.git
 cd DeckForge
-npm ci
-npm run dev
+docker compose up --build -d
 ```
 
-Open the URL Vite prints. To run the production PWA locally, use `npm run build` followed by `npm run preview`. Open the app online once and let the offline cache finish installing before disconnecting. For self-hosting, run `docker compose up --build -d` and open [DeckForge on localhost](http://localhost:8080). Set `DECKFORGE_PORT` to choose another port. Remote devices require HTTPS for persistent storage and service workers. The included Nginx, Vercel and static host headers configure cross-origin isolation.
+Open [localhost:8080](http://localhost:8080). Set `DECKFORGE_PORT` to use another port. For a hosted copy, deploy the repository with its included isolation and security headers. [Deploy to your Vercel account](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fluisngarc%2FDeckForge)
 
-## Study and edit
+## Documentation
 
-Start a daily review or pick a deck. Press **Space** to reveal, **1–4** to rate, **Z** to undo and **E** to edit. The rating buttons show the next FSRS interval. Each review updates the card and its log in one SQLite transaction. Cram sessions let you practice by deck or tag without rescheduling cards.
+| I want to… | Read |
+| --- | --- |
+| Learn the study controls | [Study and edit](docs/GUIDE.md#study-and-edit) |
+| Move a deck or restore a backup | [Bring your collection](docs/GUIDE.md#bring-your-collection) |
+| Understand the scheduler and import formats | [FSRS and Anki](docs/FSRS_AND_APKG_SPEC.md) |
+| Make a first contribution | [Contribution ideas](docs/GOOD_FIRST_ISSUES.md) |
+| Work on the app | [Contributing](CONTRIBUTING.md) |
+| Report a security issue privately | [Security policy](SECURITY.md) |
 
-Use **⌘/Ctrl K** for full-text search and **⌘/Ctrl B** to toggle the sidebar. In the split editor, **⌘/Ctrl Shift C** wraps a selection in a cloze deletion. Cards support Markdown, fenced code, local images and KaTeX math. Settings offers English, Spanish and two color themes.
+## License
 
-### Sessions, sources and exam planning
-
-Choose 5, 10 or 20 minutes on Today for a review-first session. The estimate uses your recent pace. You can finish the current card when time runs out, then stop or continue. Today also reopens interrupted sessions and editor drafts on this device. The session summary offers a short practice round with the hardest cards.
-
-In **New card**, choose **Image occlusion**, attach a diagram and mark the regions to hide. Drag or use the position and size fields. Each region has its own schedule. Edits to a region keep its card identity.
-
-In **Generate cards → PDF**, open **Make a card from a passage**, select the answer text and write a question. **View in my notes** opens the cited page during review. Saved PDF sources and diagrams travel with the collection in full backups. Older filename-only citations can be linked to the original document.
-
-Open **Reading room** for a 25- or 50-minute focus block or a five-minute break. The timer and optional rain continue as you open flashcards in the room. The notebook saves on your device. Watch the ink forest grow alongside the timer. Each full focus block adds a tree to your grove. Completing a focus block leaves a bookmark with the current card and the last written line. Open it to return to the card, including a free-practice view if it has already been graded. Use the layout button beside **New deck** to switch between book covers and a compact list.
-
-Open a deck from the shelf to see its title page and review counts. Use the ribbon to bookmark it, then choose **Bookmarked** on the shelf to find it again. During review, tap the card or press Space to turn it over. The editor preview uses the same turn. In **Settings → Sound and motion**, you can audition four local sounds, adjust their volume or reduce animations. Sounds start switched off and animations follow your device by default.
-
-The notebook opens along a stitched spine. Write on the left page and check the card on the right. A phone displays one page at a time. Swipe sideways or use **Live preview** and **Write** to return to your last field. Pick **Vellum**, **Sage** or **Midnight** below the preview, or open **More options → Paper** during study.
-
-Drag the upper-right corner of a study card to reveal its answer. A short pull springs back to the question. Grading turns the printed sheet to the next card, and Undo turns back. Both actions are immediate with reduced motion enabled.
-
-Open **Exam planner** to select decks, an exam date and a daily time budget. The projection distributes currently scheduled reviews and a first pass at new cards. Use the weekly spread to jump to the exam ribbon. Margin notes show how many cards exceed the daily budget.
-
-The study desk previews real cards in a paper stack. Open a card from the stack or choose **Free practice** on a deck. In the card browser, save a search, deck and sort order as a named divider, or tick cards and choose **Practice selection**. These practice sessions keep the review schedule intact.
-
-## Bring your collection
-
-- **Anki decks.** Import a local `.apkg`, inspect three sample cards, and choose whether to migrate the current review intervals. Classic SQLite and modern Zstandard collections are supported. Scheduling migration uses the available Anki interval, ease and repetition counters.
-- **Markdown vault.** Export one readable file per deck and attached media in a ZIP. Compatible desktop browsers can sync a local folder. Stable note IDs preserve scheduling when card text changes.
-- **Full backups.** JSON, SQLite and DeckForge CSV preserve scheduling and review history. Restoring a full backup requires confirmation. Export a backup before clearing site data or moving to another browser or origin.
-
-## Generate from notes or a PDF
-
-On your first visit, **Connect your AI** opens at the top of the study desk. Choose a provider and follow its link to create an API key, then return to the guide and paste it. **Find models** checks the connection without sending notes. Choose a model or enter its identifier. The key stays in the current tab and **Forget key** clears it. Ollama can use a locally installed model.
-
-Continue to your notes, name your first deck, and paste text or select pages from a PDF. Review the proposed cards and choose **Create my deck** to save the cards you approved and start studying. You can close the guide and reopen it from the desk.
-
-Select the pages or paste your notes, choose a provider and review the proposed cards. Approve with **A**, edit with **E**, and discard with **D**. Save the approved cards to a destination deck. **Try example notes** demonstrates the review flow offline.
-
-PDF text extraction runs on the device. Generation sends the selected text directly to the chosen provider. The available adapters are OpenAI, Anthropic, Gemini, OpenRouter and Ollama. Provider keys are scoped to the current tab session. To use Ollama, run a local model and allow the app origin through Ollama's `OLLAMA_ORIGINS` setting.
-
-## Storage
-
-A dedicated worker runs SQLite WASM and FTS5. The app uses OPFS when supported and IndexedDB for fallback persistence. Study assets, fonts, math and highlighting load from the same origin. DeckForge has no account system or telemetry.
-
-Anki users can bring their collections and progress into a keyboard-first web workspace. People coming from hosted study tools can keep the editable source of their decks alongside other Markdown notes.
-
-## Verify
-
-```sh
-npm run typecheck
-npm test
-npm run build
-npx playwright install chromium webkit
-npm run test:e2e
-npm run benchmark
-```
-
-The test suites cover scheduling and undo, local persistence, portable backups, rendering, import, mock generation, browser interactions and offline study. The database benchmark uses 10,000 cards and 25,000 reviews.
-
-[Verification results](docs/VERIFICATION.md) · [Architecture](docs/ARCHITECTURE.md) · [File formats and scheduling](docs/FSRS_AND_APKG_SPEC.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
-
+DeckForge is available under the **GNU Affero General Public License, version 3 or later**. If you run a modified version for others over a network, offer those users the corresponding source. See the bundled [third-party notices](public/licenses/). [License](LICENSE) · [Additional permission and notices](NOTICE.md)
