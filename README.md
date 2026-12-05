@@ -7,7 +7,7 @@
 
 Anki on one side, a folder of Markdown on the other. DeckForge brings them to the same study desk. Import a deck, turn over a card and let FSRS schedule its next review. Cards, media and review history live in your browser.
 
-**[Watch the walkthrough](https://github.com/luisngarc/DeckForge/raw/refs/heads/main/docs/assets/deckforge-demo.webm) · [Run with Docker](#run-with-docker) · [Read the guide](docs/GUIDE.md) · [Español](README.es.md)**
+**[Watch the walkthrough](docs/assets/study-walkthrough.gif) · [Run with Docker](#run-with-docker) · [Read the guide](docs/GUIDE.md) · [Español](README.es.md)**
 
 [![Build and tests](https://github.com/luisngarc/DeckForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luisngarc/DeckForge/actions/workflows/ci.yml) [![License: AGPL v3 or later](https://img.shields.io/badge/license-AGPL%20v3%2B-714639)](LICENSE)
 

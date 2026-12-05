@@ -5,7 +5,7 @@
 
 # DeckForge
 
-[English](README.md) · [Ver la demostración](https://github.com/luisngarc/DeckForge/raw/refs/heads/main/docs/assets/deckforge-demo.webm) · [Guía completa en inglés](docs/GUIDE.md)
+[English](README.md) · [Ver la demostración](docs/assets/study-walkthrough.gif) · [Guía completa en inglés](docs/GUIDE.md)
 
 DeckForge reúne tus mazos de Anki y tus notas en Markdown en un escritorio de estudio que funciona sin cuenta. Las tarjetas, los archivos y el historial de repaso se guardan en una base SQLite de tu navegador.
 
