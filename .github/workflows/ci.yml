@@ -13,9 +13,27 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
+      - run: npm audit --audit-level=high
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: docker compose up --build --wait --wait-timeout 120
+      - name: Verify the production container
+        run: |
+          test "$(docker compose exec -T deckforge id -u)" -ne 0
+          curl --fail --silent --show-error --dump-header headers.txt --output /dev/null http://127.0.0.1:8080/
+          grep -iq '^content-security-policy:' headers.txt
+          grep -iq '^cross-origin-embedder-policy: require-corp' headers.txt
+          if grep -iq '^set-cookie:' headers.txt; then exit 1; fi
+      - if: always()
+        run: docker compose down
