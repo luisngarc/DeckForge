@@ -156,9 +156,17 @@ test('saved PDF passages reopen highlighted on the original page offline', async
   await editor.getByRole('button', { name: 'Save card', exact: true }).click()
   await expect(editor).toHaveCount(0)
   await page.goto('/#cram//sourced-pdf')
-  await page.waitForFunction(() => navigator.serviceWorker.controller)
+  const question = page.locator('.df-study-card .df-question')
+  await expect(question).toHaveText('Linked PDF regression')
+  await page.evaluate(async () => { await navigator.serviceWorker.ready })
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
   await context.setOffline(true)
   await page.reload()
+  // Include synthetic page state if the offline shell or database fails to reopen.
+  await expect.poll(async () => {
+    if (await question.isVisible()) return question.innerText()
+    return (await page.locator('body').innerText()).slice(-900)
+  }, { timeout: 15_000 }).toBe('Linked PDF regression')
   await page.getByRole('button', { name: 'Show answer' }).click()
   await page.getByRole('button', { name: /View in my notes/ }).click()
   const source = page.getByRole('dialog', { name: 'My notes' })
