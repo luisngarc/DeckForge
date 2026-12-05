@@ -1,0 +1,283 @@
+.exam-grid.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.agenda > .panel {
+  width: 100%;
+}
+.agenda .exam-form {
+  display: grid;
+  grid-template-columns: max-content minmax(9rem, 1fr) minmax(7rem, 0.7fr) minmax(10rem, 1.65fr);
+  gap: 12px clamp(14px, 2vw, 32px);
+  align-items: start;
+  padding: 18px 22px;
+  background: var(--bg-card);
+  border-block: 1px solid var(--border-strong);
+}
+.agenda .exam-form h2 {
+  font: 600 23px/1.1 var(--font-display);
+  align-self: center;
+  margin: 0;
+}
+.agenda .exam-form .df-field {
+  margin: 0;
+}
+.agenda .exam-form :is(.df-field, legend) {
+  font: 600 14px/1.4 var(--font-ui);
+  color: var(--ink-secondary);
+}
+.agenda .exam-form fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 0;
+  max-height: 9rem;
+  overflow: auto;
+}
+.agenda .exam-form fieldset label {
+  margin: 0;
+  min-height: 36px;
+  font-size: 14px;
+}
+.agenda .exam-load {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  min-width: 0;
+}
+.agenda .agenda-load-title {
+  margin: 0 0 14px;
+  font: 600 22px var(--font-display);
+}
+.agenda-topline {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.agenda-week {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-secondary);
+  font: 600 11px/1.4 var(--font-ui);
+}
+.agenda-topline h3 {
+  margin: 4px 0 0;
+  font: 500 clamp(26px, 3vw, 40px) / 1 var(--font-display);
+}
+.agenda-topline nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.agenda-topline button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  color: var(--ink-primary);
+  border: 1px solid transparent;
+  min-height: 42px;
+  border-radius: 2px;
+}
+.agenda-topline button:not(:disabled):hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+.agenda-topline button:disabled {
+  opacity: 0.48;
+}
+.agenda-arrow {
+  width: 38px;
+}
+.agenda-jump {
+  padding: 0 8px;
+  font: 600 14px var(--font-ui);
+}
+.agenda-binding {
+  padding: 8px 9px 11px;
+  border-radius: 5px 8px 7px 5px;
+  background:
+    linear-gradient(90deg, #1d3029ab, transparent 4% 96%, #17271fb3),
+    var(--folio-grain) center/290px,
+    var(--folio-edge);
+  background-blend-mode: normal, soft-light, normal;
+  box-shadow: 0 9px 23px -16px #21170fd0;
+}
+.agenda-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.agenda-leaf {
+  min-width: 0;
+  position: relative;
+  padding: clamp(14px, 2.4vw, 36px);
+  color: var(--folio-ink);
+  color-scheme: var(--folio-scheme);
+  background:
+    linear-gradient(90deg, transparent 84%, #37251519 98%, #37251545),
+    var(--folio-grain) 0 0/250px,
+    var(--folio-page);
+  background-blend-mode: normal, soft-light, normal;
+  border-bottom: 3px double var(--folio-edge);
+  border-radius: 2px 6px 6px 2px;
+}
+.agenda-leaf + .agenda-leaf {
+  border-radius: 6px 2px 2px 6px;
+  border-left: 1px solid var(--folio-edge);
+  background:
+    linear-gradient(90deg, #37251540, #37251510 4%, transparent 13%),
+    var(--folio-grain) 30px 0/250px,
+    var(--folio-page);
+  background-blend-mode: normal, soft-light, normal;
+}
+.agenda .exam-days {
+  margin: 0;
+}
+.agenda .exam-days .agenda-day {
+  position: relative;
+  grid-template-columns: minmax(56px, 0.7fr) minmax(0, 1.3fr);
+  gap: 8px 14px;
+  min-height: 72px;
+  padding: 9px 0;
+  border-color: color-mix(in srgb, var(--folio-edge) 65%, transparent);
+}
+.agenda-day time {
+  display: grid;
+  justify-items: start;
+  color: var(--folio-muted);
+  text-transform: capitalize;
+}
+.agenda-day time strong {
+  font: 500 33px/0.9 var(--font-display);
+  color: var(--folio-ink);
+  font-variant-numeric: lining-nums;
+}
+.agenda-day time span {
+  font: italic 15px var(--font-reading-serif);
+}
+.agenda-day time[aria-current] strong {
+  text-decoration: underline var(--folio-accent) 2px;
+  text-underline-offset: 3px;
+}
+.agenda-entry {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  font: 500 14px/1.15 var(--font-ui);
+}
+.agenda-entry .exam-track {
+  background: color-mix(in srgb, var(--folio-edge) 30%, transparent);
+  height: 3px;
+  width: min(9rem, 100%);
+}
+.agenda-entry .exam-track i {
+  background: var(--folio-accent);
+}
+.agenda-entry .exam-track b {
+  background: var(--folio-muted);
+  opacity: 0.65;
+}
+.agenda-ink {
+  color: var(--folio-accent);
+  font: italic 15px/1.2 var(--font-reading-serif);
+}
+.exam-ribbon {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  background: #663b40;
+  color: #fff3d4;
+  padding: 4px 14px 4px 6px;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%);
+  font-weight: 650;
+}
+.agenda-total {
+  display: grid;
+  justify-content: end;
+  text-align: right;
+  gap: 3px;
+  padding-top: 16px;
+  color: var(--folio-muted);
+  font: italic 16px var(--font-reading-serif);
+}
+.agenda-total svg {
+  justify-self: end;
+  color: var(--folio-accent);
+}
+.agenda-total strong {
+  font: 600 23px var(--font-display);
+  color: var(--folio-ink);
+}
+.agenda-capacity {
+  margin: 16px 0 4px;
+  font-size: 15px;
+}
+.agenda-method {
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+.agenda-method summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 6px 0;
+}
+.agenda-method p {
+  margin: 0;
+  max-width: 75ch;
+}
+@media (max-width: 1050px) {
+  .agenda .exam-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .agenda .exam-form :is(h2, fieldset) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 650px) {
+  .agenda .exam-form {
+    padding: 14px;
+  }
+  .agenda-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agenda-leaf,
+  .agenda-leaf + .agenda-leaf {
+    background:
+      var(--folio-grain) 0 0/250px,
+      var(--folio-page);
+    background-blend-mode: soft-light;
+    border: 0;
+    border-radius: 0;
+    padding: 4px 16px 0;
+  }
+  .agenda-leaf + .agenda-leaf {
+    padding: 0 16px 12px;
+  }
+  .agenda-topline nav {
+    margin-left: auto;
+  }
+  .agenda-topline button {
+    min-height: 44px;
+  }
+  .agenda .exam-days .agenda-day {
+    grid-template-columns: minmax(78px, 0.8fr) minmax(0, 1.2fr);
+    min-height: 58px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) .agenda-spread {
+    animation: agenda-open 0.28s ease-out;
+  }
+  @keyframes agenda-open {
+    from {
+      opacity: 0.82;
+      transform: translateY(3px);
+    }
+  }
+}

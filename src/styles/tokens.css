@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light;
+  --bg-app: #f3eddf;
+  --bg-sidebar: #e9e1d1;
+  --bg-card: #fcf7ed;
+  --bg-elevated: #fffaf1;
+  --bg-subtle: #eae2d4;
+  --bg-hover: #e2d6c3;
+  --ink-primary: #322b23;
+  --ink-secondary: #5b5144;
+  --ink-muted: #685e50;
+  --ink-inverse: #fcf7ed;
+  --border-subtle: #d7cdbb;
+  --border-strong: #a3957e;
+  --line: #c6baa5;
+  --text-dim: var(--ink-muted);
+  --accent: #723b41;
+  --accent-hover: #572d32;
+  --accent-soft: #efe0d9;
+  --active: #e4d7c2;
+  --active-ink: #4a3728;
+  --signal: #e0c58f;
+  --leather: #382326;
+  --on-leather: #fcf1d9;
+  --slip: #e4d6b8;
+  --note-ink: #3e3022;
+  --rate-again: #a63e2d;
+  --rate-again-bg: #f7e4dc;
+  --rate-hard: #845313;
+  --rate-hard-bg: #f5e8c9;
+  --rate-good: #286047;
+  --rate-good-bg: #deeddf;
+  --rate-easy: #265d72;
+  --rate-easy-bg: #ddebee;
+  --heat-0: #e8e2d3;
+  --heat-1: #cbd2b9;
+  --heat-2: #a3b18e;
+  --heat-3: #677d60;
+  --heat-4: #3b5848;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-ui: 'Source Sans 3', system-ui, sans-serif;
+  --font-reading-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --gutter: clamp(20px, 3.8vw, 64px);
+  --section-gap: clamp(24px, 3.2vw, 46px);
+  --sheet-inset: clamp(22px, 3.5vw, 52px);
+  --shadow-card: 0 3px 0 -1px var(--bg-app), 0 4px 0 -1px var(--border-strong);
+  --shadow-modal: 0 16px 70px #112c2540;
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-flip: 160ms;
+  --dur-ui: 200ms;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-app: #201e1b;
+  --bg-sidebar: #181815;
+  --bg-card: #292721;
+  --bg-elevated: #302d26;
+  --bg-subtle: #343127;
+  --bg-hover: #413b30;
+  --ink-primary: #f2eada;
+  --ink-secondary: #d1c6b3;
+  --ink-muted: #b4a893;
+  --ink-inverse: #2d261d;
+  --border-subtle: #423d32;
+  --border-strong: #716754;
+  --line: #50493b;
+  --accent: #dbc18c;
+  --accent-hover: #f1d9a8;
+  --accent-soft: #423b2d;
+  --active: #373227;
+  --active-ink: #efdab0;
+  --slip: #ded0b3;
+  --note-ink: #3a3024;
+  --rate-again: #ffb1a0;
+  --rate-again-bg: #402d27;
+  --rate-hard: #eec986;
+  --rate-hard-bg: #3d3424;
+  --rate-good: #a2d4aa;
+  --rate-good-bg: #283b2e;
+  --rate-easy: #a2d1df;
+  --rate-easy-bg: #293a40;
+  --heat-0: #37382f;
+  --heat-1: #535d48;
+  --heat-2: #7e8d70;
+  --heat-3: #a3b28e;
+  --heat-4: #d3d9b3;
+  --shadow-modal: 0 18px 70px #07110999;
+}
+
+/* A sheet and its reverse share one ink palette, including embedded Markdown. */
+:root {
+  --folio-page: #eddfbd;
+  --folio-verso: #e4d3ad;
+  --folio-ink: #32271c;
+  --folio-muted: #64503b;
+  --folio-accent: #693b37;
+  --folio-edge: #ae966c;
+  --folio-mark: #803f485c;
+  --folio-code: #dfcfae;
+  --folio-string: #27563d;
+  --folio-scheme: light;
+  --folio-grain: url('/art/paper-fibre.webp');
+  --folio-desk: #d7c19f;
+}
+html[data-paper='sage'] {
+  --folio-desk: #aab79c;
+  --folio-page: #d7ddc6;
+  --folio-verso: #c8d1b7;
+  --folio-ink: #263529;
+  --folio-muted: #495c47;
+  --folio-accent: #345744;
+  --folio-edge: #91a082;
+  --folio-mark: #55795870;
+  --folio-code: #c4cfb8;
+  --folio-string: #2a5346;
+}
+html[data-paper='midnight'] {
+  --folio-desk: #384940;
+  --folio-page: #24352f;
+  --folio-verso: #2b3831;
+  --folio-ink: #f0e5c9;
+  --folio-muted: #c2c5ad;
+  --folio-accent: #e8c78f;
+  --folio-edge: #788474;
+  --folio-mark: #cab17b58;
+  --folio-code: #192b25;
+  --folio-string: #a7d6b7;
+  --folio-scheme: dark;
+}

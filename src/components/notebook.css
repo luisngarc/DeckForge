@@ -1,0 +1,698 @@
+.catalogue-card {
+  --sheet: var(--folio-page);
+  --sheet-back: var(--folio-verso);
+  --sheet-ink: var(--folio-ink);
+  --sheet-muted: var(--folio-muted);
+  --sheet-metal: var(--folio-accent);
+  --sheet-rule: var(--folio-edge);
+  --margin-line: clamp(17px, 3.2vw, 37px);
+  color-scheme: var(--folio-scheme);
+  color: var(--folio-ink);
+  border: 1px solid var(--folio-edge);
+  border-radius: 2px 6px 5px 2px;
+  background-color: var(--folio-page);
+  background-image:
+    linear-gradient(90deg, transparent calc(var(--margin-line) - 1px), var(--folio-mark) var(--margin-line), transparent calc(var(--margin-line) + 1px)),
+    linear-gradient(100deg, #66401922, transparent 7%, transparent 85%, #956b3011),
+    var(--folio-grain);
+  background-size: auto, auto, 330px;
+  background-blend-mode: normal, normal, soft-light;
+}
+.catalogue-card[data-face='back'] {
+  background-color: var(--folio-verso);
+}
+.catalogue-card::before {
+  inset: 5px;
+  border-color: color-mix(in srgb, var(--folio-edge) 36%, transparent);
+  border-inline: 0;
+}
+.study-card-slot::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px -5px -7px 4px;
+  border: 1px solid #816b4c;
+  border-radius: 4px 8px 7px 3px;
+  background: var(--folio-grain) center / 310px, var(--folio-verso);
+  background-blend-mode: soft-light;
+  box-shadow: 0 11px 22px #110f0b29;
+  pointer-events: none;
+}
+.df-study-card.catalogue-card {
+  min-height: clamp(340px, 43vh, 435px);
+  padding: clamp(25px, 3.6vw, 47px) clamp(27px, 4vw, 58px) clamp(19px, 2.4vw, 33px) calc(var(--margin-line) + clamp(17px, 2.6vw, 39px));
+  gap: clamp(18px, 2.5vw, 35px);
+}
+.catalogue-card .df-card-meta,
+.catalogue-card .preview-imprint {
+  font: italic 600 clamp(17px, 1.65vw, 23px)/1.15 var(--font-display);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--folio-accent);
+  padding-block-end: 10px;
+  border-block-end: 1px solid var(--folio-edge);
+}
+.catalogue-card .df-card-meta span:last-child {
+  font: 550 10px/1.35 var(--font-mono);
+  letter-spacing: .08em;
+}
+.catalogue-card .df-faces {
+  width: 100%;
+  max-width: 62ch;
+}
+.df-study[data-serif='true'] .catalogue-card[data-face='front'] .df-faces[data-length='short'] .df-question,
+.df-preview-card[data-face='front'] .df-faces[data-length='short'] .df-question {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.7vw, 53px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.032em;
+}
+.catalogue-card .df-faces[data-length='long'] .df-question {
+  line-height: 1.42;
+  font-size: clamp(20px, 2vw, 27px);
+  letter-spacing: -.008em;
+}
+.df-study[data-large='true'] .catalogue-card[data-face='front'] .df-faces[data-length] .df-question {
+  font-size: clamp(36px, 4.5vw, 64px);
+}
+.catalogue-card[data-face='back']:has(.df-answer) .df-question {
+  font-size: 1.09rem;
+  font-weight: 450;
+}
+.df-study[data-serif='true'] .catalogue-card[data-face='back']:has(.df-answer) .df-question,
+.df-preview-card[data-face='back']:has(.df-answer) .df-question {
+  font: italic 600 1.25rem/1.35 var(--font-display);
+}
+.catalogue-card .df-answer {
+  font-size: clamp(22px, 2.2vw, 31px);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+.df-study[data-large='true'] .catalogue-card .df-faces[data-length='long'] .df-question {
+  font-size: clamp(26px, 3vw, 40px);
+}
+.df-study[data-large='true'] .catalogue-card[data-face='back'] .df-faces .df-answer {
+  font-size: clamp(27px, 2.8vw, 39px);
+}
+.catalogue-card .df-card-foot {
+  position: relative;
+  min-height: 49px;
+  align-items: flex-end;
+  padding-inline-end: 70px;
+  border-top-style: double;
+  border-top-width: 3px;
+}
+.catalogue-card .df-card-foot::after {
+  content: '';
+  position: absolute;
+  inset: 3px 0 0 auto;
+  width: 58px;
+  height: 14px;
+  inset-block: auto 0;
+  background: repeating-linear-gradient(90deg, var(--folio-muted) 0 1px, transparent 1px 5px);
+  border-top: 1px solid var(--folio-edge);
+  opacity: .65;
+  pointer-events: none;
+}
+.catalogue-card .df-card-foot > span {
+  font: italic 600 18px/1 var(--font-display);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.catalogue-card .df-rich :is(code, pre) {
+  color: var(--folio-ink);
+  background: var(--folio-code);
+}
+.catalogue-card .df-rich :is(a, .hljs-keyword, .hljs-selector-tag, .hljs-literal) { color: var(--folio-accent); }
+.catalogue-card .df-rich :is(.hljs-string, .hljs-attr) { color: var(--folio-string); }
+.catalogue-card .df-rich :is(.hljs-comment, blockquote) { color: var(--folio-muted); }
+.catalogue-card .df-rich mark.cloze {
+  color: var(--folio-accent);
+  background: var(--folio-code);
+  border-bottom: 1px dashed currentColor;
+}
+.catalogue-card :is(summary, a, button):focus-visible {
+  outline: 2px solid var(--folio-accent);
+  outline-offset: 3px;
+}
+
+/* Both leaves meet at the sewn gutter. The cloth extends beyond the paper edges. */
+.df-editor {
+  width: min(1150px, calc(100% - 32px));
+  padding: clamp(5px, .75vw, 11px);
+  border: 1px solid #816849;
+  border-radius: 13px 15px 10px 11px;
+  background: var(--folio-grain) center / 320px, var(--folio-edge);
+  background-blend-mode: soft-light;
+  box-shadow: inset 0 0 0 3px #4c292b, 0 3px #a38b66, 0 6px #432b29, 0 26px 65px #0e100e77;
+}
+.df-editor[open] { animation: none; }
+.df-editor > form { position: relative; }
+.df-editor .df-editor-grid {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 5px;
+  box-shadow: 0 2px #c5b18a, 0 3px #8e7855, 0 5px #c9b793;
+}
+.df-editor .df-modal-header, .df-editor-preview .df-preview-title {
+  color: var(--folio-ink);
+  min-height: 53px;
+  padding: 0 0 8px;
+  margin: 0 0 4px;
+  border: 0;
+  border-bottom: 3px double var(--folio-edge);
+  box-shadow: none;
+  background: transparent;
+}
+.df-editor .df-modal-header h2, .df-editor-preview .df-preview-title {
+  font: italic 600 clamp(28px, 3.2vw, 44px)/1.12 var(--font-display);
+  letter-spacing: -.03em;
+}
+.df-editor .df-modal-header h2 svg, .df-editor-preview .df-preview-title > svg {
+  color: var(--folio-accent);
+}
+.df-editor .editor-book-close {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  color: var(--folio-muted);
+  background: transparent;
+}
+.df-editor .editor-book-close:hover, .df-editor .editor-preview-jump:hover {
+  background: var(--folio-code);
+}
+.df-editor .editor-book-close:focus-visible, .df-editor .editor-preview-jump:focus-visible {
+  outline: 2px solid var(--folio-accent);
+}
+.editor-sewing {
+  width: 36px;
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #371d0f24 29%, #321b1059 44%, #321b109c 49%, #25160ca1 51%, #fff3 54%, #533d2124 61%, transparent);
+}
+.editor-sewing::before {
+  content: '';
+  position: absolute;
+  inset: 26px 10px 0;
+  background: radial-gradient(ellipse at center, #d2b78a 0 26%, #604530 43%, transparent 64%) 0 0 / 100% 4px;
+  mask: repeating-linear-gradient(to bottom, #000 0 6px, transparent 6px 94px);
+}
+.editor-sewing::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 22px;
+  width: 15px;
+  height: 58px;
+  background: linear-gradient(90deg,#69363b,#8a4c4e 30%,#633238 65%,#4c292c);
+  transform: rotate(-4deg);
+  transform-origin: top;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);
+}
+.editor-front-board { display: none; }
+.df-editor-fields {
+  border-radius: 55% 18% 7% 3% / 9px 5px 5px 2px;
+  --binding-inset: clamp(12px, 2.5vw, 30px);
+  --ink-primary: var(--folio-ink);
+  --ink-secondary: var(--folio-muted);
+  --border-strong: var(--folio-edge);
+  --accent: var(--folio-accent);
+  --bg-card: var(--folio-page);
+  --bg-hover: var(--folio-code);
+  --bg-subtle: var(--folio-code);
+  --bg-elevated: var(--folio-page);
+  color-scheme: var(--folio-scheme);
+  color: var(--folio-ink);
+  padding: clamp(18px, 2.3vw, 30px) clamp(17px, 2.6vw, 35px) 25px calc(var(--binding-inset) + 14px);
+  background-color: var(--folio-page);
+  background-image:
+    linear-gradient(90deg, transparent calc(var(--binding-inset) - 1px), var(--folio-mark) var(--binding-inset), transparent calc(var(--binding-inset) + 1px)),
+    linear-gradient(270deg, #35200b38, transparent 14px), var(--folio-grain);
+  background-size: auto, auto, 330px;
+  background-blend-mode: normal, normal, soft-light;
+}
+.df-editor-fields :is(input, select, textarea):focus-visible,
+.df-editor-fields button:focus-visible {
+  outline: 2px solid var(--folio-accent);
+  outline-offset: 2px;
+}
+.df-editor-fields .df-field-row select,
+.df-editor-fields .df-field input {
+  background-color: color-mix(in srgb, var(--folio-page) 60%, var(--folio-code));
+}
+.df-editor .df-format {
+  border-block: 1px solid var(--folio-edge);
+  color: var(--folio-muted);
+}
+.df-editor .df-format button { color: var(--folio-accent); }
+.manuscript-entry {
+  gap: 2px;
+}
+.manuscript-entry > label {
+  align-self: flex-start;
+  font: italic 650 clamp(20px, 2vw, 26px)/1.18 var(--font-display);
+  color: var(--folio-accent);
+}
+.df-editor-fields .manuscript-entry textarea {
+  font: 430 17px/25px var(--font-reading-serif);
+  color: var(--folio-ink);
+  line-height: 25px;
+  caret-color: var(--folio-accent);
+  min-height: 55px;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: repeating-linear-gradient(transparent 0 24px, color-mix(in srgb,var(--folio-edge) 55%,transparent) 24px 25px) 0 5px / 100% 25px;
+}
+.df-editor-fields .manuscript-entry textarea:hover {
+  border-color: var(--folio-edge);
+}
+.df-editor-fields .manuscript-entry:focus-within textarea {
+  background-color: color-mix(in srgb, var(--folio-code) 38%, transparent);
+}
+.df-editor-preview {
+  --ink-primary: var(--folio-ink);
+  --ink-secondary: var(--folio-muted);
+  --border-strong: var(--folio-edge);
+  --accent: var(--folio-accent);
+  --bg-card: var(--folio-page);
+  --bg-subtle: var(--folio-code);
+  --bg-elevated: var(--folio-page);
+  --bg-hover: var(--folio-code);
+  color-scheme: var(--folio-scheme);
+  color: var(--folio-ink);
+  padding: clamp(18px, 2.3vw, 30px) clamp(20px, 3vw, 42px) 25px clamp(27px, 3.2vw, 47px);
+  border: 0;
+  border-radius: 18% 52% 3% 6% / 5px 9px 2px 6px;
+  background: linear-gradient(90deg,#49351c30,transparent 11%,transparent 93%,#63481b12),
+    var(--folio-grain) center / 330px, var(--folio-page);
+  background-blend-mode: normal, soft-light, normal;
+}
+.df-editor-preview::after {
+  content: '';
+  width: 84px;
+  height: 62px;
+  margin: auto auto 0;
+  width: 35%;
+  height: 4px;
+  border-block: 1px solid var(--folio-edge);
+  opacity: .63;
+  pointer-events: none;
+}
+.df-editor-preview > .button { color: var(--folio-ink); }
+.df-editor-preview > .button:focus-visible { outline-color: var(--folio-accent); }
+.df-editor-preview .df-preview-title { padding-right: 35px; }
+.df-editor-preview .df-preview-title::after { display: none; }
+.editor-write-jump { display: none; }
+.proof-mount {
+  isolation: isolate;
+  position: relative;
+  margin: 3px 4px 7px 0;
+}
+.proof-mount::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3px -4px -5px 4px;
+  background: var(--folio-grain) center / 240px, var(--folio-verso);
+  background-blend-mode: soft-light;
+  border: 1px solid #92774c;
+  border-radius: 4px;
+}
+.df-editor-preview .catalogue-card {
+  --margin-line: 13px;
+  padding: 22px 22px 17px 30px;
+  min-height: 276px;
+}
+.df-editor-preview .df-preview-card[data-face='front'] .df-faces[data-length='short'] .df-question {
+  font-size: clamp(26px, 2.65vw, 36px);
+}
+.df-editor-preview .catalogue-card .df-answer { font-size: 22px; }
+.df-editor-preview .df-card-foot { min-height: 38px; }
+.proof-mount .df-card-foot::after { width: 46px; }
+.df-editor-preview .df-muted {
+  font: italic 550 23px/1.24 var(--font-display);
+  max-width: 26ch;
+}
+.df-preview-card:has(> .df-muted) .df-muted::before {
+  width: 75px;
+  height: 48px;
+  color: var(--folio-muted);
+}
+.df-preview-card:has(> .df-muted) .df-card-foot::after { display: none; }
+.df-editor .df-modal-footer {
+  z-index: 3;
+  margin-top: 5px;
+  padding-block: 9px;
+  border: 0;
+  border-radius: 0 0 3px 3px;
+  background: var(--bg-sidebar);
+}
+.paper-picker {
+  border: 0;
+  padding: 0;
+  margin: 5px 0 0;
+  min-width: 0;
+}
+.paper-picker legend {
+  margin-bottom: 5px;
+  padding: 0;
+  color: var(--ink-secondary);
+  font: 600 13px/1.25 var(--font-ui);
+}
+.paper-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.paper-picker .paper-sample {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font: 550 14px/1.15 var(--font-ui);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.paper-sample:has(input:checked) {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  background: var(--bg-hover);
+}
+.paper-sample:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.paper-sample input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.stock-chip {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 23px;
+  color: #382b24;
+  border: 1px solid #8a795e;
+  border-radius: 1px 3px 3px 1px;
+  background: #eddfbd var(--folio-grain) center / 140px;
+  background-blend-mode: soft-light;
+  box-shadow: inset 2px 0 #0002;
+}
+[data-stock='sage'] .stock-chip { background-color: #d7ddc6; }
+[data-stock='midnight'] .stock-chip { background-color: #24352f; color: #efdbad; }
+.df-menu .paper-picker { padding: 5px 10px; }
+.df-menu .paper-picker .paper-sample { padding: 4px; min-height: 38px; border-top: 1px solid transparent; }
+.df-menu .paper-sample:has(input:checked) { border-color: var(--border-strong); }
+.df-menu .paper-samples { gap: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .df-editor[open] .proof-mount { animation: settle-proof 350ms var(--ease-snappy); }
+  .catalogue-card[data-face='back'] .df-card-foot::after { animation: print-engraving 440ms ease-out both; }
+  .paper-sample .stock-chip { transition: transform 160ms ease; }
+  .paper-sample:has(input:checked) .stock-chip { transform: translateY(-2px) rotate(-5deg); }
+  @keyframes settle-proof {
+    from { transform: translateY(8px) rotate(.65deg); }
+    to { transform: none; }
+  }
+  @keyframes print-engraving {
+    from { opacity: .15; transform: translateY(-2px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (max-width: 767px) {
+  .df-editor { width: calc(100% - 16px); max-width: calc(100% - 16px); }
+  .df-editor { padding: 4px; }
+  .df-editor .df-editor-grid {
+    display: grid;
+    grid-template-columns: 100% 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .df-editor-grid::-webkit-scrollbar { display: none; }
+  .df-editor-fields, .df-editor-preview { scroll-snap-align: start; }
+  .df-editor .df-modal-header { min-height: 50px; padding: 0 33px 8px 0; gap: 3px; }
+  .df-editor .df-modal-header h2 { font-size: clamp(23px, 6.4vw, 31px); }
+  .df-editor .df-modal-header .editor-preview-jump { color: var(--folio-accent); min-height: 44px; }
+  .df-editor .editor-book-close { top: 8px; right: 0; width: 44px; min-width: 44px; }
+  .df-editor-fields { --binding-inset: 10px; padding: 12px 12px 17px 19px; }
+  .df-editor-preview { padding: 12px 15px 20px 20px; border: 0; }
+  .df-editor-preview .df-preview-title { padding-right: 28px; font-size: clamp(24px, 6vw, 30px); }
+  .editor-sewing { left: 100%; width: 17px; }
+  .editor-sewing::after { left: 10px; width: 9px; height: 39px; }
+  .df-editor-preview::after { margin-top: 18px; }
+  .editor-write-jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding-inline: 8px;
+    margin-inline-start: auto;
+    font: 600 14px var(--font-ui);
+    color: var(--ink-secondary);
+  }
+  .df-preview-title::after { display: none; }
+  .df-editor-preview .catalogue-card { min-height: 210px; padding: 18px 15px 14px 25px; }
+  .df-study-card.catalogue-card {
+    --margin-line: 13px;
+    min-height: min(388px, 53dvh);
+    padding: 23px 20px 16px 27px;
+    gap: 21px;
+  }
+  .catalogue-card .df-card-foot { min-height: 38px; padding-inline-end: 50px; }
+  .catalogue-card .df-card-foot::after { width: 43px; }
+  .paper-picker .paper-sample, .df-menu .paper-picker .paper-sample { min-height: 44px; }
+  .df-menu { max-height: min(70dvh, 440px); overflow-y: auto; }
+}
+@media (forced-colors: active) {
+  .paper-sample:has(input:checked) { outline: 2px solid Highlight; }
+  .stock-chip { forced-color-adjust: none; }
+}
+
+.catalogue-card .page-fold {
+  position: absolute;
+  inset: -1px -1px auto auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  color: var(--folio-edge);
+  border: 0;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.page-fold::before,
+.page-fold::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 30px;
+  height: 30px;
+  transform-origin: top right;
+  pointer-events: none;
+}
+.page-fold::before {
+  background: var(--folio-grain) center / 220px, var(--folio-edge);
+  background-blend-mode: soft-light;
+  clip-path: polygon(0 0,100% 0,100% 100%);
+}
+.page-fold::after {
+  background: linear-gradient(45deg, var(--folio-code), var(--folio-edge) 52%, var(--folio-page) 95%);
+  clip-path: polygon(0 0,100% 100%,4% 91%);
+}
+.page-fold:focus-visible { outline-offset: -2px; }
+.page-fold:active { cursor: grabbing; }
+.df-editor-fields kbd { color: var(--folio-ink); background: var(--folio-code); border-color: var(--folio-edge); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .page-fold::before, .page-fold::after { transition: transform 165ms var(--ease-snappy); }
+  .page-fold:is(:hover, :focus-visible)::before,
+  .page-fold:is(:hover, :focus-visible)::after { transform: scale(1.24); }
+}
+
+/* The board swings on the centre joint. No motion is required to edit either leaf. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) .df-editor[open] .editor-front-board {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 0 50%;
+    transform-origin: left center;
+    border: 1px solid #846947;
+    border-radius: 1px 5px 6px 2px;
+    background:
+      linear-gradient(90deg,#1d1319b3,transparent 7%,#84594680 8%,transparent 9%),
+      linear-gradient(28deg,#2c181f 0 11%,transparent 11% 89%,#382028 89%),
+      var(--folio-grain) center / 270px, var(--folio-verso);
+    background-blend-mode: normal, normal, soft-light, normal;
+    box-shadow: inset 0 0 0 5px #41282b, inset 0 0 0 6px #b39767, 1px 3px 12px #271b1466;
+    pointer-events: none;
+    animation: unfold-notebook 650ms cubic-bezier(.36,.06,.22,1) both;
+  }
+  .editor-front-board::before, .editor-front-board::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: clamp(78px, 10vw, 134px);
+    height: clamp(84px, 12vw, 148px);
+  }
+  .editor-front-board::before {
+    border: 3px double #c2aa77;
+    background: #342429;
+    border-radius: 50%;
+  }
+  .editor-front-board::after {
+    width: 34px;
+    height: 44px;
+    border: 3px double #d7bc84;
+    border-radius: 2px 6px 6px 2px;
+    transform: rotate(-8deg);
+    box-shadow: 4px 3px 0 -2px #342429, 5px 4px #d7bc84;
+  }
+  @keyframes unfold-notebook {
+    0%, 8% { transform: perspective(1650px) rotateY(0); }
+    48% { opacity: 1; }
+    92% { opacity: .75; }
+    100% { transform: perspective(1650px) rotateY(-178deg); opacity: 0; visibility: hidden; }
+  }
+  @media (max-width: 767px) {
+    html:not([data-motion='reduce']) .df-editor[open] .editor-front-board {
+      inset-inline: 0;
+      animation-duration: 480ms;
+    }
+  }
+}
+.turn-window {
+  position: absolute;
+  z-index: 2;
+  inset: -2px -5px -5px;
+  pointer-events: none;
+  overflow: clip;
+  isolation: isolate;
+}
+.turn-leaf {
+  position: absolute;
+  inset: 2px 5px 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(23px,3.5vw,47px) clamp(25px,4.5vw,60px);
+  border: 1px solid var(--folio-edge);
+  border-radius: 2px 6px 5px 2px;
+  background: linear-gradient(90deg,#523c2529,transparent 9%),var(--folio-grain) center / 330px,var(--folio-page);
+  background-blend-mode: normal, soft-light, normal;
+  color: var(--folio-ink);
+  overflow: hidden;
+  transform-origin: left 55%;
+  backface-visibility: hidden;
+  box-shadow: 4px 5px 13px #2818084a;
+}
+.turn-leaf[data-side='verso'] { background-color: var(--folio-verso); }
+.turn-running-head { font: italic 600 20px/1.2 var(--font-display); color: var(--folio-accent); border-bottom: 1px solid var(--folio-edge); padding-bottom: 9px; }
+.turn-impression { min-height: 0; overflow: hidden; }
+.turn-print, .turn-print .df-rich, .turn-print .df-rich p { color: var(--folio-ink); }
+.turn-print .turn-question > :first-child, .turn-print .turn-answer > :first-child { margin-top: 0; }
+.turn-print .turn-question > :last-child, .turn-print .turn-answer > :last-child { margin-bottom: 0; }
+.turn-print .turn-answer { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--folio-edge); }
+.turn-leaf[data-side='verso'] .turn-print .turn-question p { color: var(--folio-muted); }
+.turn-print :is(code, pre) { color: var(--folio-ink); background: var(--folio-code); }
+.turn-tail { border-top: 3px double var(--folio-edge); height: 22px; }
+.turn-leaf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg,transparent 10%,#5f432026 48%,#fffae35c 65%,#6b472b54 90%,#3822125c);
+  transform-origin: right;
+}
+.turn-window[data-direction='backward'] .turn-leaf { transform-origin: right 55%; }
+@media (prefers-reduced-motion: no-preference) {
+  .turn-leaf { animation: advance-leaf 530ms cubic-bezier(.38,.04,.32,1) both; }
+  .turn-window[data-direction='backward'] .turn-leaf { animation-name: retrace-leaf; }
+  .turn-leaf::after { animation: travelling-paper-light 530ms ease-out both; }
+  @keyframes advance-leaf {
+    0% { transform: perspective(1400px) rotateY(0); }
+    45% { border-radius: 0 11% 16% 2px / 0 4% 8% 2px; }
+    100% { transform: perspective(1400px) rotateY(-105deg) skewY(-2deg); }
+  }
+  @keyframes retrace-leaf {
+    from { transform: perspective(1400px) rotateY(0); }
+    to { transform: perspective(1400px) rotateY(105deg) skewY(2deg); }
+  }
+  @keyframes travelling-paper-light {
+    from { opacity: 0; transform: scaleX(.24); }
+    75%, to { opacity: 1; transform: scaleX(1); }
+  }
+  .study-card-slot:has(.turn-window) > .catalogue-card { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .turn-window { display: none; } }
+html[data-motion='reduce'] .turn-window { display: none; }
+
+/* The desk is a sheet of rag paper. The loose cards cast their own narrow shadows. */
+.study-wrap .df-study[data-room] {
+  background: linear-gradient(110deg, #64461d16, transparent 26% 71%, #523d1d1b),
+    var(--folio-grain) 13px 10px / 310px, var(--folio-desk);
+  background-blend-mode: normal, soft-light, normal;
+}
+.study-card-slot::before, .study-card-slot::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid var(--folio-edge);
+  border-radius: 2px 6px 5px 2px;
+  background: var(--folio-grain) 17px 20px / 264px, var(--folio-verso);
+  background-blend-mode: soft-light;
+}
+.study-card-slot::before {
+  z-index: -2; inset: -2px 4px -9px -3px;
+  transform: rotate(-1.35deg);
+  box-shadow: 1px 5px 10px #36261132;
+}
+.study-card-slot::after {
+  z-index: -1; inset: 3px -4px -6px 3px;
+  transform: rotate(.85deg);
+  background-color: var(--folio-code);
+  box-shadow: 1px 2px 4px #36261129;
+}
+.df-study .df-grading { margin-top: 29px; }
+.df-study .df-grading .df-reveal { background: #59373a; color: #fff3d6; border: 1px solid #795252; }
+.df-study .df-grading .df-reveal:hover { background: #6a4045; }
+.df-study .df-grading .rating-help { color: var(--folio-ink); }
+.df-stage-main > p[role='status'] { color: var(--folio-ink); }
+@media (max-width: 767px) {
+  .df-study .df-grading .rating-help { color: var(--ink-secondary); }
+  .study-card-slot::before { transform: rotate(-.85deg); inset-inline-start: -1px; }
+  .study-card-slot::after { transform: rotate(.65deg); inset-inline-end: -2px; }
+}
+@media (min-width: 768px) {
+  .study-wrap .df-grading {
+    background: var(--folio-grain) center / 310px, var(--folio-desk);
+    background-blend-mode: soft-light;
+    border-top: 0;
+  }
+}

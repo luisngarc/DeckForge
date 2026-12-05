@@ -1,0 +1,174 @@
+.first-deck-guide {
+  margin: 0 0 clamp(16px, 2vw, 28px);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-card);
+  min-width: 0;
+}
+.first-deck-guide [hidden] {
+  display: none;
+}
+.guide-cover {
+  display: flex;
+  padding: clamp(14px, 2vw, 24px);
+  align-items: center;
+  gap: 12px;
+  border-inline-start: 4px solid var(--accent);
+}
+.guide-cover > svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+.guide-cover h2,
+.guide-receipt h3,
+.guided-generator .df-inbox h3 {
+  margin: 0;
+  font: 600 clamp(24px, 2.45vw, 36px) / 1.07 var(--font-display);
+  color: var(--ink-primary);
+}
+.guide-cover h2:focus {
+  outline: none;
+}
+.guide-cover p,
+.guide-receipt p {
+  margin: 4px 0 0;
+  color: var(--ink-secondary);
+}
+.guide-disclosure {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 5px 10px;
+  color: var(--ink-primary);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  font: 650 14px var(--font-ui);
+}
+.guide-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px clamp(14px, 2vw, 28px);
+  margin: 0;
+  padding: 8px clamp(14px, 2vw, 24px);
+  list-style: none;
+  border-block: 1px solid var(--border-subtle);
+}
+.guide-contents li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font: 550 14px var(--font-ui);
+  color: var(--ink-secondary);
+}
+.guide-contents li span {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  font: 500 12px var(--font-mono);
+}
+.guide-contents li[aria-current] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.guide-contents li[aria-current] span {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.guide-connection .provider-letter {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+}
+.guide-connection .provider-intro h2 {
+  font-size: clamp(24px, 2.35vw, 33px);
+  margin-top: 0;
+}
+.provider-guided .provider-intro label {
+  margin: 14px 0 10px;
+}
+.guide-connection .provider-guided fieldset {
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.provider-guided .guide-model-tip {
+  margin: 0 0 6px;
+  font: 500 15px/1.45 var(--font-ui);
+  color: var(--folio-muted);
+}
+.guide-proceed,
+.guide-receipt,
+.first-deck-guide .guided-generator {
+  padding: clamp(12px, 1.8vw, 23px);
+}
+.guide-proceed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border-subtle);
+}
+.guide-proceed small {
+  color: var(--ink-secondary);
+  font-size: 14px;
+}
+.guide-proceed button,
+.guide-receipt button {
+  min-height: 44px;
+}
+.guided-generator .df-generator-grid {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+}
+.guided-generator .panel {
+  margin: 0;
+}
+.guide-back {
+  min-height: 44px;
+  margin-bottom: 4px;
+}
+.guide-options summary {
+  min-height: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+}
+.guide-options .df-field {
+  margin-bottom: 10px;
+}
+.guided-generator .df-ai-actions > .df-field {
+  width: 100%;
+}
+.guide-receipt {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+}
+.guide-receipt > svg {
+  color: var(--accent);
+}
+.guide-receipt p {
+  font: italic 22px var(--font-reading-serif);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .guide-connection .provider-letter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .guided-generator .df-generator-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-cover > svg {
+    display: none;
+  }
+  .guide-contents {
+    gap: 3px 8px;
+  }
+  .guide-proceed .button {
+    width: 100%;
+  }
+}

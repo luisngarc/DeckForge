@@ -1,0 +1,77 @@
+.anki-view {
+  max-width: 880px;
+}
+.anki-drop {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: clamp(24px, 6vw, 64px) 18px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+.anki-drop.dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.anki-drop > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.anki-drop h2,
+.anki-preview h2,
+.anki-preview h3 {
+  margin: 0;
+}
+.anki-drop p,
+.anki-preview p {
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.anki-preview {
+  margin-top: 20px;
+  padding: 24px;
+}
+.anki-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.anki-file svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.anki-samples {
+  list-style: none;
+  padding: 0;
+}
+.anki-samples li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+.anki-samples li img {
+  max-height: 90px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.anki-preview fieldset {
+  border: 0;
+  padding: 0;
+  margin: 20px 0;
+}
+.anki-preview legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.anki-preview fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 0.94rem;
+}

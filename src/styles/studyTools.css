@@ -1,0 +1,298 @@
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.resume-actions {
+  margin: 1rem 0;
+}
+.exam-form h2,
+.exam-load h2 {
+  margin-top: 0;
+}
+.exam-load p {
+  line-height: 1.55;
+}
+.pdf-selection blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+}
+.rating-help {
+  font-size: 0.77rem;
+  line-height: 1.5;
+  text-align: center;
+  margin: 0 auto 0.65rem;
+  color: var(--ink-secondary);
+}
+.thumb-undo {
+  display: none !important;
+}
+.exam-grid {
+  display: grid;
+  grid-template-columns: minmax(195px, 0.7fr) minmax(0, 1.3fr);
+  gap: 1rem;
+  align-items: start;
+}
+.exam-form,
+.exam-load {
+  padding: clamp(16px, 2.4vw, 30px);
+}
+.exam-form .df-field {
+  margin: 1rem 0;
+}
+.exam-form h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.exam-form fieldset,
+.diagram-fields {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.exam-form fieldset label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.55rem 0;
+}
+.exam-days {
+  list-style: none;
+  padding: 0;
+}
+.exam-days li {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(30px, 1fr) max-content;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.exam-track {
+  height: 7px;
+  display: flex;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exam-track i {
+  background: var(--accent);
+}
+.exam-track b {
+  background: var(--rate-good);
+}
+.source-dialog {
+  width: min(850px, 95vw);
+  max-height: 90dvh;
+  padding: 0;
+  overflow: auto;
+}
+.source-body {
+  padding: clamp(14px, 3vw, 30px);
+}
+.source-body canvas {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+}
+.source-body .df-field {
+  max-width: 24rem;
+}
+.source-transcript {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  max-height: 36vh;
+  overflow: auto;
+}
+.source-transcript mark {
+  background: #ffe5a0;
+  color: #28200d;
+}
+.source-link {
+  margin-top: 1rem;
+}
+.pdf-selection {
+  margin: 1rem 0;
+  border-block: 1px solid var(--border-subtle);
+  padding: 0.65rem 0;
+}
+.pdf-selection summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.pdf-selection .df-field,
+.diagram-fields .df-field {
+  margin: 0.8rem 0;
+}
+.diagram-fields {
+  margin: 0;
+}
+.mask-canvas,
+.diagram-image {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.8rem auto;
+}
+.mask-canvas {
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.mask-canvas img,
+.diagram-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 50vh;
+  object-fit: contain;
+}
+.drawn-mask,
+.mask-drag,
+.hidden-mask,
+.revealed-mask {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  font: 600 0.85rem var(--font-ui);
+}
+.drawn-mask,
+.mask-drag {
+  background: #7b484a66;
+  border: 2px solid #582c30;
+  color: white;
+  cursor: move;
+  text-shadow: 0 1px 2px black;
+}
+.drawn-mask.selected,
+.mask-drag {
+  outline: 1px solid white;
+  outline-offset: -3px;
+}
+.mask-drag {
+  pointer-events: none;
+  background: #fbbf2470;
+}
+.hidden-mask {
+  background: #5a393d;
+  color: white;
+  border: 2px solid #342023;
+}
+.revealed-mask {
+  border: 2px solid #167b4f;
+  background: transparent;
+}
+.mask-dimensions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+.mask-dimensions input {
+  width: 100%;
+  min-width: 0;
+}
+.mask-dimensions label {
+  font-size: 0.75rem;
+}
+@media (max-width: 767px) {
+  .exam-grid {
+    grid-template-columns: 1fr;
+  }
+  .df-grading .thumb-undo {
+    display: flex !important;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.25rem auto;
+    min-height: 36px;
+  }
+  .df-study-bar:has(~ .df-stage-main .thumb-undo) button[title^='Undo'],
+  .df-study-bar:has(~ .df-stage-main .thumb-undo) button[title^='Deshacer'] {
+    display: none;
+  }
+  .source-dialog .df-modal-header {
+    flex-wrap: wrap;
+  }
+}
+
+.exam-grid > .panel {
+  margin: 0;
+}
+.exam-form .df-field {
+  display: grid;
+  gap: 0.45rem;
+}
+.exam-form .df-field input {
+  width: 100%;
+  min-width: 0;
+}
+
+.source-page {
+  position: relative;
+  max-width: 100%;
+  margin: 0.8rem 0;
+  isolation: isolate;
+}
+.source-page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.source-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  transform-origin: 0 0;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  --min-font-size: 1;
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+}
+.source-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+.source-text-layer > :not(.markedContent),
+.source-text-layer .markedContent span:not(.markedContent) {
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(var(--min-font-size-inv));
+}
+.source-text-layer .markedContent {
+  display: contents;
+}
+.source-text-layer ::selection {
+  background: #bf995777;
+}
+.pdf-highlight {
+  position: absolute;
+  background: #f6bf4166;
+  pointer-events: none;
+}
+
+.source-text-layer {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+}
+.source-text-layer[data-main-rotation='90'] {
+  transform: rotate(90deg) translateY(-100%);
+}
+.source-text-layer[data-main-rotation='180'] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+.source-text-layer[data-main-rotation='270'] {
+  transform: rotate(270deg) translateX(-100%);
+}
