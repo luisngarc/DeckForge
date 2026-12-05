@@ -5,11 +5,14 @@ test('note metadata becomes editable after the stored note arrives', async ({ pa
   await expect(page.locator('.df-study-card .df-question')).not.toBeEmpty()
   await page.evaluate(() => {
     const send = Worker.prototype.postMessage
-    const ready = new Promise<void>((resolve) => window.addEventListener('release-note-read', () => resolve(), { once: true }))
-    Worker.prototype.postMessage = function (message, options?: StructuredSerializeOptions) {
-      if (message.method !== 'note') return send.call(this, message, options)
+    const ready = new Promise<void>((resolve) => {
+      window.addEventListener('release-note-read', () => resolve(), { once: true })
+    })
+    Worker.prototype.postMessage = function (message, options?: Transferable[] | StructuredSerializeOptions) {
+      const deliver = () => send.call(this, message, Array.isArray(options) ? { transfer: options } : options)
+      if (message.method !== 'note') return deliver()
       Worker.prototype.postMessage = send
-      void ready.then(() => send.call(this, message, options))
+      void ready.then(deliver)
     }
   })
   await page.keyboard.press('e')
