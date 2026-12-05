@@ -1,5 +1,31 @@
 import { expect, test } from '@playwright/test'
 
+test('note metadata becomes editable after the stored note arrives', async ({ page }) => {
+  await page.goto('/#study/demo-systems')
+  await expect(page.locator('.df-study-card .df-question')).not.toBeEmpty()
+  await page.evaluate(() => {
+    const send = Worker.prototype.postMessage
+    const ready = new Promise<void>((resolve) => window.addEventListener('release-note-read', () => resolve(), { once: true }))
+    Worker.prototype.postMessage = function (message, options?: StructuredSerializeOptions) {
+      if (message.method !== 'note') return send.call(this, message, options)
+      Worker.prototype.postMessage = send
+      void ready.then(() => send.call(this, message, options))
+    }
+  })
+  await page.keyboard.press('e')
+  const editor = page.getByRole('dialog', { name: 'Edit card' })
+  const tags = editor.getByLabel('Tags (comma-separated)')
+  await expect(tags).toBeDisabled()
+  await expect(editor.getByLabel('Deck', { exact: true })).toBeDisabled()
+  await expect(editor.getByLabel('Note type')).toBeDisabled()
+  await page.evaluate(() => window.dispatchEvent(new Event('release-note-read')))
+  await tags.fill('stored-label')
+  await editor.getByRole('button', { name: 'Save card', exact: true }).click()
+  await expect(editor).toHaveCount(0)
+  await page.goto('/#cram//stored-label')
+  await expect(page.locator('.df-study-card .df-question')).not.toBeEmpty()
+})
+
 test('the paper follows the editor, the real card and a reloaded session', async ({ page }) => {
   await page.goto('/#study/demo-systems')
   await page.locator('.df-study-card .df-question').waitFor()

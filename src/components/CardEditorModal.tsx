@@ -55,6 +55,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
   const [conflict, setConflict] = useState(false)
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
+  const editingDisabled = !ready || saving || uploading
   const [error, setError] = useState('')
   const [faces, setFaces] = useState<Faces>()
   const [ordinal, setOrdinal] = useState(0)
@@ -160,6 +161,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
   }
 
   function applyFormat(format: Format) {
+    if (editingDisabled) return
     const side = format === 'cloze' ? 'front_md' : active.current
     const input = fields.current[side]
     if (!input) return
@@ -321,7 +323,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
           }}
           rows={rows}
           value={note[side] ?? ''}
-          disabled={!ready || uploading || saving}
+          disabled={editingDisabled}
           onFocus={() => {
             active.current = side
           }}
@@ -399,6 +401,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
                 {es ? 'Mazo' : 'Deck'}
                 <select
                   value={note.deck_id}
+                  disabled={editingDisabled}
                   onChange={(event) => setNote({ ...note, deck_id: event.target.value })}
                 >
                   {decks.map((deck) => (
@@ -412,6 +415,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
                 {es ? 'Tipo de nota' : 'Note type'}
                 <select
                   value={diagram ? 'diagram' : note.note_type}
+                  disabled={editingDisabled}
                   onChange={(event) => {
                     const type = event.target.value
                     if (type === 'diagram') setNote({ ...note, ...diagramNote(emptyDiagram()) })
@@ -434,7 +438,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
               <DiagramFields
                 diagram={diagram}
                 es={es}
-                disabled={!ready || saving || uploading}
+                disabled={editingDisabled}
                 resolve={resolveMedia}
                 report={setError}
                 attach={async (file) => {
@@ -467,6 +471,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
                       className="df-icon"
                       aria-label={label}
                       title={label}
+                      disabled={editingDisabled}
                       onClick={() => applyFormat(format)}
                     >
                       <Icon size={16} />
@@ -478,7 +483,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
                     title={es ? 'Añadir imagen' : 'Attach image'}
                     aria-label={es ? 'Añadir imagen' : 'Attach image'}
                     onClick={() => fileInput.current?.click()}
-                    disabled={uploading}
+                    disabled={editingDisabled}
                   >
                     <ImagePlus size={16} />
                   </button>
@@ -492,7 +497,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
                       event.target.value = ''
                     }}
                   />
-                  <button type="button" className="df-cloze-tool" onClick={() => applyFormat('cloze')}>
+                  <button type="button" className="df-cloze-tool" disabled={editingDisabled} onClick={() => applyFormat('cloze')}>
                     <Braces size={15} /> Cloze <kbd>⌘⇧C</kbd>
                   </button>
                 </div>
@@ -503,7 +508,7 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
             {textarea('extra_md', es ? 'Notas y fuente' : 'Notes and source', 2)}
             <label className="df-field">
               {es ? 'Etiquetas (separadas por comas)' : 'Tags (comma-separated)'}
-              <input value={tags} onChange={(event) => setTags(event.target.value)} />
+              <input value={tags} disabled={editingDisabled} onChange={(event) => setTags(event.target.value)} />
             </label>
           </div>
           <span className="editor-sewing" aria-hidden="true" />
@@ -625,14 +630,14 @@ export default function CardEditorModal({ lang, decks, deckId, noteId, draftId, 
             <button
               type="button"
               className="button"
-              disabled={!ready || !decks.length || saving || uploading}
+              disabled={editingDisabled || !decks.length}
               aria-keyshortcuts="Meta+Shift+Enter Control+Shift+Enter"
               onClick={() => void save(true)}
             >
               {es ? 'Guardar y añadir otra' : 'Save and add another'}
             </button>
           )}
-          <button className="button primary" disabled={!ready || !decks.length || saving || uploading}>
+          <button className="button primary" disabled={editingDisabled || !decks.length}>
             {saving ? (es ? 'Guardando…' : 'Saving…') : es ? 'Guardar tarjeta' : 'Save card'}
           </button>
         </footer>
